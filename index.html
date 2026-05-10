@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our AI LEGO Movies | Storyboard Studio</title>
+<meta name="description" content="A storyboard scaffold for middle school students creating LEGO movie trailers about AI hallucinations.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Fraunces:wght@600;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<style>
+:root {
+  --brick-red: #d62828;
+  --brick-yellow: #fcbf49;
+  --brick-blue: #0353a4;
+  --brick-black: #0a0a0a;
+  --brick-white: #fffaf0;
+  --brick-gray: #2b2b2b;
+  --brick-cream: #fff4d6;
+  --brick-shadow: rgba(0, 0, 0, 0.18);
+  --grid-line: rgba(10, 10, 10, 0.08);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  background: var(--brick-cream);
+  color: var(--brick-black);
+  line-height: 1.6;
+  background-image:
+    radial-gradient(circle at 1px 1px, var(--grid-line) 1px, transparent 0);
+  background-size: 24px 24px;
+  overflow-x: hidden;
+}
+
+a { color: var(--brick-blue); }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, canvas:focus-visible {
+  outline: 3px solid var(--brick-blue);
+  outline-offset: 3px;
+}
+
+/* ============ NAV ============ */
+.topnav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--brick-black);
+  border-bottom: 4px solid var(--brick-yellow);
+  padding: 0.85rem 1.5rem;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 1rem;
+}
+.brand {
+  font-family: 'Bungee', cursive;
+  font-size: 1.15rem;
+  color: var(--brick-yellow);
+  letter-spacing: 0.04em;
+  display: flex; align-items: center; gap: 0.6rem;
+}
+.brand-stud {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--brick-red);
+  box-shadow: inset 0 -3px 0 rgba(0,0,0,0.3), 0 0 0 3px var(--brick-yellow);
+}
+.topnav ul {
+  list-style: none;
+  display: flex; gap: 1.4rem;
+  flex-wrap: wrap;
+}
+.topnav a {
+  color: var(--brick-white);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  position: relative;
+  padding: 0.3rem 0;
+}
+.topnav a::after {
+  content: ''; position: absolute;
+  left: 0; bottom: -4px; width: 0; height: 3px;
+  background: var(--brick-yellow);
+  transition: width 0.25s ease;
+}
+.topnav a:hover::after, .topnav a:focus::after { width: 100%; }
+
+/* ============ HERO ============ */
+.hero {
+  position: relative;
+  background: var(--brick-black);
+  color: var(--brick-white);
+  padding: 5rem 1.5rem 7rem;
+  overflow: hidden;
+  border-bottom: 8px solid var(--brick-yellow);
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(214, 40, 40, 0.25) 0, transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(3, 83, 164, 0.3) 0, transparent 45%);
+  pointer-events: none;
+}
+.hero-inner {
+  max-width: 1100px; margin: 0 auto;
+  position: relative; z-index: 2;
+}
+.hero-tag {
+  display: inline-block;
+  background: var(--brick-yellow);
+  color: var(--brick-black);
+  font-family: 'Bungee', cursive;
+  padding: 0.4rem 1rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  transform: rotate(-2deg);
+  margin-bottom: 1.5rem;
+  box-shadow: 4px 4px 0 var(--brick-red);
+}
+.hero h1 {
+  font-family: 'Fraunces', serif;
+  font-weight: 900;
+  font-size: clamp(2.5rem, 7vw, 5.5rem);
+  line-height: 0.95;
+  margin-bottom: 1.5rem;
+  letter-spacing: -0.02em;
+}
+.hero h1 .accent { color: var(--brick-yellow); font-style: italic; }
+.hero h1 .accent2 { color: var(--brick-red); }
+.hero p {
+  font-size: 1.2rem;
+  max-width: 620px;
+  opacity: 0.92;
+  margin-bottom: 2rem;
+}
+.hero-cta {
+  display: flex; gap: 1rem; flex-wrap: wrap;
+}
+.btn {
+  font-family: 'Bungee', cursive;
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+  padding: 0.95rem 1.6rem;
+  border: 3px solid var(--brick-black);
+  background: var(--brick-yellow);
+  color: var(--brick-black);
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  box-shadow: 5px 5px 0 var(--brick-black);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.btn:hover, .btn:focus {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 var(--brick-black);
+}
+.btn.alt { background: var(--brick-red); color: var(--brick-white); border-color: var(--brick-white); box-shadow: 5px 5px 0 var(--brick-yellow); }
+.btn.alt:hover, .btn.alt:focus { box-shadow: 7px 7px 0 var(--brick-yellow); }
+
+/* Decorative LEGO studs in hero */
+.studs {
+  position: absolute;
+  bottom: -20px; left: 0; right: 0;
+  display: flex; justify-content: center; gap: 1rem;
+  pointer-events: none;
+}
+.studs span {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--brick-yellow);
+  box-shadow: inset 0 -5px 0 rgba(0,0,0,0.25);
+}
+.studs span:nth-child(2) { background: var(--brick-red); }
+.studs span:nth-child(3) { background: var(--brick-blue); }
+.studs span:nth-child(4) { background: var(--brick-yellow); }
+.studs span:nth-child(5) { background: var(--brick-red); }
+
+/* ============ SECTIONS ============ */
+section { padding: 4rem 1.5rem; max-width: 1100px; margin: 0 auto; }
+.section-label {
+  font-family: 'Bungee', cursive;
+  color: var(--brick-red);
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.5rem;
+}
+h2 {
+  font-family: 'Fraunces', serif;
+  font-weight: 800;
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin-bottom: 1.5rem;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+}
+h3 {
+  font-family: 'Fraunces', serif;
+  font-weight: 700;
+  font-size: 1.4rem;
+  margin-bottom: 0.75rem;
+}
+
+/* ============ OBJECTIVES BANNER ============ */
+.objectives {
+  background: var(--brick-yellow);
+  border: 4px solid var(--brick-black);
+  padding: 2rem;
+  margin: 0 auto 3rem;
+  max-width: 1100px;
+  position: relative;
+  box-shadow: 8px 8px 0 var(--brick-red);
+}
+.objectives::before {
+  content: '';
+  position: absolute; top: -18px; left: 30px;
+  width: 30px; height: 30px; border-radius: 50%;
+  background: var(--brick-black);
+  box-shadow: 50px 0 0 var(--brick-black), 100px 0 0 var(--brick-black);
+}
+.objectives h2 {
+  font-size: 1.6rem;
+  margin-bottom: 1rem;
+}
+.objectives ol {
+  padding-left: 1.5rem;
+  font-weight: 500;
+}
+.objectives li { margin-bottom: 0.5rem; }
+
+/* ============ TOC ============ */
+.toc {
+  background: var(--brick-white);
+  border: 3px solid var(--brick-black);
+  padding: 1.5rem 2rem;
+  border-radius: 8px;
+}
+.toc h2 { font-size: 1.5rem; margin-bottom: 1rem; }
+.toc ol {
+  list-style: none;
+  counter-reset: toc-counter;
+}
+.toc li {
+  counter-increment: toc-counter;
+  padding: 0.6rem 0;
+  border-bottom: 1px dashed var(--grid-line);
+  display: flex; align-items: center; gap: 1rem;
+}
+.toc li::before {
+  content: counter(toc-counter, decimal-leading-zero);
+  font-family: 'Bungee', cursive;
+  color: var(--brick-red);
+  font-size: 1.1rem;
+  min-width: 2.5rem;
+}
+.toc a {
+  text-decoration: none;
+  color: var(--brick-black);
+  font-weight: 600;
+}
+.toc a:hover { color: var(--brick-blue); }
+
+/* ============ CARD GRID ============ */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+.card {
+  background: var(--brick-white);
+  border: 3px solid var(--brick-black);
+  padding: 1.5rem;
+  position: relative;
+  transition: transform 0.2s ease;
+}
+.card:hover { transform: translateY(-4px); }
+.card .num {
+  font-family: 'Bungee', cursive;
+  font-size: 2.2rem;
+  color: var(--brick-red);
+  display: block;
+  margin-bottom: 0.5rem;
+}
+.card h3 { margin-bottom: 0.5rem; }
+.card.blue { background: var(--brick-blue); color: var(--brick-white); }
+.card.blue .num { color: var(--brick-yellow); }
+.card.yellow { background: var(--brick-yellow); }
+.card.red { background: var(--brick-red); color: var(--brick-white); }
+.card.red .num { color: var(--brick-yellow); }
+
+/* ============ TIMELINE ============ */
+.timeline {
+  position: relative;
+  margin: 2rem 0;
+  padding-left: 2.5rem;
+  border-left: 4px solid var(--brick-black);
+}
+.timeline-item {
+  position: relative;
+  padding: 1rem 0 1.5rem 1rem;
+}
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -3.1rem; top: 1.2rem;
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--brick-yellow);
+  border: 4px solid var(--brick-black);
+}
+.timeline-item:nth-child(2)::before { background: var(--brick-red); }
+.timeline-item:nth-child(3)::before { background: var(--brick-blue); }
+.timeline-item:nth-child(4)::before { background: var(--brick-yellow); }
+.timeline-item:nth-child(5)::before { background: var(--brick-red); }
+.timeline-item h3 { color: var(--brick-blue); }
+
+/* ============ TABS ============ */
+.tabs {
+  margin-top: 2rem;
+  border: 3px solid var(--brick-black);
+  background: var(--brick-white);
+}
+.tab-buttons {
+  display: flex;
+  border-bottom: 3px solid var(--brick-black);
+  flex-wrap: wrap;
+}
+.tab-btn {
+  flex: 1;
+  min-width: 120px;
+  padding: 1rem;
+  font-family: 'Bungee', cursive;
+  font-size: 0.85rem;
+  background: var(--brick-cream);
+  border: none;
+  border-right: 3px solid var(--brick-black);
+  cursor: pointer;
+  letter-spacing: 0.05em;
+}
+.tab-btn:last-child { border-right: none; }
+.tab-btn.active { background: var(--brick-yellow); }
+.tab-panel { padding: 2rem; display: none; }
+.tab-panel.active { display: block; }
+.tab-panel h3 { margin-bottom: 1rem; }
+.tab-panel p { margin-bottom: 0.75rem; }
+
+/* ============ STORYBOARD CELLS ============ */
+.storyboard {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+.cell {
+  background: var(--brick-white);
+  border: 3px solid var(--brick-black);
+  padding: 1.5rem;
+  box-shadow: 6px 6px 0 var(--brick-shadow);
+}
+.cell-head {
+  display: flex; align-items: center; gap: 0.75rem;
+  margin-bottom: 1rem; padding-bottom: 0.75rem;
+  border-bottom: 2px dashed var(--brick-black);
+}
+.cell-num {
+  background: var(--brick-red);
+  color: var(--brick-white);
+  font-family: 'Bungee', cursive;
+  width: 40px; height: 40px;
+  display: grid; place-items: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+.cell-title { font-weight: 700; font-size: 1.05rem; }
+.cell-prompt {
+  font-size: 0.92rem;
+  color: var(--brick-gray);
+  margin-bottom: 0.75rem;
+  font-style: italic;
+}
+.draw-area {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #fff;
+  border: 2px dashed var(--brick-black);
+  cursor: crosshair;
+  display: block;
+  touch-action: none;
+}
+.draw-tools {
+  display: flex; gap: 0.5rem; margin-top: 0.5rem; flex-wrap: wrap;
+}
+.tool-btn {
+  padding: 0.4rem 0.8rem;
+  background: var(--brick-cream);
+  border: 2px solid var(--brick-black);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.tool-btn:hover { background: var(--brick-yellow); }
+.color-swatch {
+  width: 28px; height: 28px;
+  border: 2px solid var(--brick-black);
+  cursor: pointer;
+  padding: 0;
+}
+.color-swatch.active { outline: 3px solid var(--brick-blue); outline-offset: 2px; }
+.write-box {
+  width: 100%;
+  min-height: 90px;
+  margin-top: 1rem;
+  padding: 0.75rem;
+  border: 2px solid var(--brick-black);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.95rem;
+  background: var(--brick-cream);
+  resize: vertical;
+}
+
+/* ============ ACCORDION ============ */
+.accordion {
+  margin-top: 2rem;
+  border: 3px solid var(--brick-black);
+}
+details {
+  border-bottom: 2px solid var(--brick-black);
+}
+details:last-child { border-bottom: none; }
+summary {
+  padding: 1rem 1.5rem;
+  font-family: 'Fraunces', serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  cursor: pointer;
+  background: var(--brick-yellow);
+  list-style: none;
+  display: flex; justify-content: space-between; align-items: center;
+}
+summary::-webkit-details-marker { display: none; }
+summary::after {
+  content: '+';
+  font-family: 'Bungee', cursive;
+  font-size: 1.5rem;
+  transition: transform 0.2s ease;
+}
+details[open] summary { background: var(--brick-red); color: var(--brick-white); }
+details[open] summary::after { transform: rotate(45deg); }
+.accordion-body {
+  padding: 1.25rem 1.5rem;
+  background: var(--brick-white);
+}
+.accordion-body p { margin-bottom: 0.75rem; }
+.stems {
+  background: var(--brick-cream);
+  border-left: 4px solid var(--brick-blue);
+  padding: 1rem;
+  margin: 0.75rem 0;
+  font-style: italic;
+}
+
+/* ============ GLOSSARY ============ */
+.gloss {
+  border-bottom: 2px dotted var(--brick-red);
+  cursor: help;
+  font-weight: 600;
+  position: relative;
+  color: var(--brick-blue);
+}
+.gloss:hover, .gloss:focus { background: var(--brick-yellow); }
+.gloss-popup {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--brick-black);
+  color: var(--brick-white);
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--brick-yellow);
+  width: 240px;
+  font-size: 0.85rem;
+  font-style: normal;
+  font-weight: 400;
+  z-index: 50;
+  display: none;
+  text-align: left;
+}
+.gloss:hover .gloss-popup, .gloss:focus .gloss-popup { display: block; }
+.gloss-popup strong { color: var(--brick-yellow); }
+
+/* ============ CHECKLIST ============ */
+.checklist {
+  background: var(--brick-white);
+  border: 3px solid var(--brick-black);
+  padding: 1.5rem;
+  margin-top: 2rem;
+}
+.checklist label {
+  display: flex; align-items: flex-start; gap: 0.75rem;
+  padding: 0.6rem 0;
+  cursor: pointer;
+  font-weight: 500;
+  border-bottom: 1px dashed var(--grid-line);
+}
+.checklist label:last-child { border-bottom: none; }
+.checklist input[type="checkbox"] {
+  width: 22px; height: 22px;
+  accent-color: var(--brick-red);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.checklist input:checked + span {
+  text-decoration: line-through;
+  opacity: 0.55;
+}
+.progress-bar {
+  height: 14px;
+  background: var(--brick-cream);
+  border: 2px solid var(--brick-black);
+  margin-top: 1rem;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--brick-red);
+  width: 0%;
+  transition: width 0.3s ease;
+}
+.progress-text {
+  font-family: 'Bungee', cursive;
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+  color: var(--brick-blue);
+}
+
+/* ============ REFLECTION ============ */
+.reflect {
+  background: var(--brick-blue);
+  color: var(--brick-white);
+  padding: 2rem;
+  border: 3px solid var(--brick-black);
+  box-shadow: 8px 8px 0 var(--brick-yellow);
+  margin-top: 2rem;
+}
+.reflect h3 { color: var(--brick-yellow); margin-bottom: 1rem; }
+.reflect textarea {
+  width: 100%;
+  min-height: 100px;
+  padding: 0.75rem;
+  margin-top: 0.75rem;
+  border: 2px solid var(--brick-black);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.95rem;
+  background: var(--brick-white);
+  color: var(--brick-black);
+  resize: vertical;
+}
+.reflect label { font-weight: 600; }
+
+/* ============ FOOTER ============ */
+footer {
+  background: var(--brick-black);
+  color: var(--brick-white);
+  padding: 3rem 1.5rem 2rem;
+  text-align: center;
+  border-top: 8px solid var(--brick-yellow);
+  margin-top: 4rem;
+}
+footer p { margin-bottom: 0.5rem; opacity: 0.85; }
+footer a { color: var(--brick-yellow); }
+.foot-brand {
+  font-family: 'Bungee', cursive;
+  font-size: 1.3rem;
+  color: var(--brick-yellow);
+  margin-bottom: 1rem;
+}
+
+/* ============ FLOATING PDF BUTTON ============ */
+.pdf-float {
+  position: fixed;
+  bottom: 1.5rem; right: 1.5rem;
+  z-index: 90;
+  font-family: 'Bungee', cursive;
+  font-size: 0.85rem;
+  padding: 1rem 1.4rem;
+  background: var(--brick-red);
+  color: var(--brick-white);
+  border: 3px solid var(--brick-black);
+  box-shadow: 5px 5px 0 var(--brick-black);
+  cursor: pointer;
+  letter-spacing: 0.05em;
+}
+.pdf-float:hover, .pdf-float:focus {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 var(--brick-black);
+}
+
+/* ============ SCROLL ANIMATIONS ============ */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* ============ PRINT / PDF ============ */
+@media print {
+  .topnav, .pdf-float, .draw-tools, .tab-buttons { display: none !important; }
+  .tab-panel { display: block !important; page-break-inside: avoid; }
+  body { background: white; }
+  section { page-break-inside: avoid; padding: 1rem; }
+  .cell, .card, .reflect, .objectives { page-break-inside: avoid; }
+}
+
+/* When generating PDF, force everything visible */
+body.pdf-mode .tab-panel { display: block !important; border-top: 2px dashed var(--brick-black); margin-top: 1rem; }
+body.pdf-mode .tab-buttons { display: none; }
+body.pdf-mode .pdf-float { display: none; }
+body.pdf-mode .topnav { position: static; }
+</style>
+</head>
+<body>
+
+<!-- ============ NAVIGATION ============ -->
+<nav class="topnav" aria-label="Primary">
+  <div class="brand"><span class="brand-stud" aria-hidden="true"></span> AI LEGO MOVIES</div>
+  <ul>
+    <li><a href="#objectives">Objectives</a></li>
+    <li><a href="#contents">Contents</a></li>
+    <li><a href="#brief">The Brief</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#storyboard">Storyboard</a></li>
+    <li><a href="#glossary">Glossary</a></li>
+    <li><a href="#reflect">Reflect</a></li>
+  </ul>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" role="banner">
+  <div class="hero-inner">
+    <span class="hero-tag">Grade 6 to 8 // AI Literacy</span>
+    <h1>Our <span class="accent">AI LEGO</span><br>Movie <span class="accent2">Trailers</span></h1>
+    <p>You are about to direct a movie trailer that exposes how AI hallucinations trick people. Build it brick by brick. Tell the truth using a story.</p>
+    <div class="hero-cta">
+      <a class="btn" href="#brief">Start the Brief</a>
+      <a class="btn alt" href="https://padlet.com/missskatiareed/ai-lego-movie-project-6okrlnhmctnpfc64" target="_blank" rel="noopener noreferrer">Open Project Padlet</a>
+    </div>
+  </div>
+  <div class="studs" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+</header>
+
+<!-- ============ LEARNING OBJECTIVES BANNER ============ -->
+<aside class="objectives reveal" id="objectives" aria-labelledby="obj-title">
+  <h2 id="obj-title">Learning Objectives</h2>
+  <ol>
+    <li>I can explain what an AI hallucination is and give a real example.</li>
+    <li>I can plan a six shot storyboard that communicates a clear message.</li>
+    <li>I can use camera angles, dialogue, and pacing to make a trailer that holds attention.</li>
+    <li>I can reflect on my creative process and identify one thing I would change.</li>
+  </ol>
+</aside>
+
+<!-- ============ TABLE OF CONTENTS ============ -->
+<section id="contents" class="reveal">
+  <span class="section-label">Map of the Build</span>
+  <nav class="toc" aria-label="Table of contents">
+    <h2>Table of Contents</h2>
+    <ol>
+      <li><a href="#brief">The Brief</a></li>
+      <li><a href="#process">Production Timeline</a></li>
+      <li><a href="#elements">Trailer Elements</a></li>
+      <li><a href="#storyboard">Storyboard Cells</a></li>
+      <li><a href="#scripthelp">Script and Sentence Stems</a></li>
+      <li><a href="#glossary">Vocabulary Glossary</a></li>
+      <li><a href="#checklist">Progress Checklist</a></li>
+      <li><a href="#reflect">Reflection</a></li>
+    </ol>
+  </nav>
+</section>
+
+<!-- ============ THE BRIEF ============ -->
+<section id="brief" class="reveal">
+  <span class="section-label">Mission Briefing</span>
+  <h2>The Brief</h2>
+  <p>Your assignment: produce a sixty second LEGO movie trailer that teaches a younger audience about an
+    <span class="gloss" tabindex="0">AI hallucination<span class="gloss-popup" role="tooltip"><strong>AI hallucination:</strong> When an AI confidently invents information that is not true, like a fake source, made up date, or imaginary fact.</span></span>.
+    The trailer must include a hero, a problem caused by trusting AI without checking, and a moment where the truth wins.
+    You will use real LEGO, stop motion, and your own voice over.</p>
+
+  <div class="card-grid">
+    <article class="card">
+      <span class="num">01</span>
+      <h3>The Hook</h3>
+      <p>Open with one strange, suspicious AI claim. Make the audience lean in within five seconds.</p>
+    </article>
+    <article class="card blue">
+      <span class="num">02</span>
+      <h3>The Conflict</h3>
+      <p>Show what goes wrong when nobody questions the AI. Use LEGO characters reacting in real time.</p>
+    </article>
+    <article class="card yellow">
+      <span class="num">03</span>
+      <h3>The Reveal</h3>
+      <p>A character checks the source and uncovers the
+        <span class="gloss" tabindex="0">hallucination<span class="gloss-popup" role="tooltip"><strong>Hallucination (AI):</strong> Confident output that sounds correct but is fabricated. Common with names, statistics, and citations.</span></span>.
+        The truth surprises everyone.</p>
+    </article>
+    <article class="card red">
+      <span class="num">04</span>
+      <h3>The Tag</h3>
+      <p>End on a one line message your audience will remember. Coming soon to a classroom near you.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ============ PROCESS / TIMELINE ============ -->
+<section id="process" class="reveal">
+  <span class="section-label">Production Pipeline</span>
+  <h2>Your Five Step Timeline</h2>
+  <div class="timeline">
+    <div class="timeline-item">
+      <h3>Step 1. Research</h3>
+      <p>Find one real example of an AI hallucination. Save the source on the Padlet.</p>
+    </div>
+    <div class="timeline-item">
+      <h3>Step 2. Pitch</h3>
+      <p>Write a two sentence pitch. Read it aloud to a partner. If they raise an eyebrow, you are on track.</p>
+    </div>
+    <div class="timeline-item">
+      <h3>Step 3. Storyboard</h3>
+      <p>Sketch the six cells below. Decide camera angle, dialogue, and what moves between shots.</p>
+    </div>
+    <div class="timeline-item">
+      <h3>Step 4. Shoot</h3>
+      <p>Build the set. Use a tripod or a stack of books. Move LEGO a tiny bit, snap, repeat.</p>
+    </div>
+    <div class="timeline-item">
+      <h3>Step 5. Edit and Share</h3>
+      <p>Add voice over, music, and titles. Export. Post the link to the project Padlet.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TABS: TRAILER ELEMENTS ============ -->
+<section id="elements" class="reveal">
+  <span class="section-label">Anatomy of a Trailer</span>
+  <h2>Four Elements You Need</h2>
+  <div class="tabs" role="tablist">
+    <div class="tab-buttons">
+      <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="tab-1" id="t1">Camera</button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-2" id="t2">Sound</button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-3" id="t3">Pacing</button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-4" id="t4">Message</button>
+    </div>
+    <div class="tab-panel active" role="tabpanel" id="tab-1" aria-labelledby="t1">
+      <h3>Camera Angles</h3>
+      <p>Wide shot establishes the world. Close up shows emotion. Low angle makes a minifigure look powerful. High angle makes them look small or worried.</p>
+      <p>Tip: change the angle every two to three seconds to keep the energy alive.</p>
+    </div>
+    <div class="tab-panel" role="tabpanel" id="tab-2" aria-labelledby="t2" hidden>
+      <h3>Sound and Voice</h3>
+      <p>Voice over carries the narrative. Sound effects punch up moments. Music sets the mood, calm in the setup, tense in the conflict, hopeful in the reveal.</p>
+      <p>Record voice over in a quiet space. A jacket over your head and the phone works surprisingly well.</p>
+    </div>
+    <div class="tab-panel" role="tabpanel" id="tab-3" aria-labelledby="t3" hidden>
+      <h3>Pacing</h3>
+      <p>Trailers move. Each shot earns its place in two to four seconds. Cuts get faster as the conflict rises, then slow at the reveal so the audience can feel the truth land.</p>
+    </div>
+    <div class="tab-panel" role="tabpanel" id="tab-4" aria-labelledby="t4" hidden>
+      <h3>The Message</h3>
+      <p>Your audience walks away with one idea. Choose it on purpose. Examples: always check the source, AI is a tool not a truth machine, your brain is the editor.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STORYBOARD CELLS ============ -->
+<section id="storyboard" class="reveal">
+  <span class="section-label">Draw Your Trailer</span>
+  <h2>Six Shot Storyboard</h2>
+  <p>Sketch each shot. Use mouse, finger, or stylus. Add a one line description and the dialogue underneath.</p>
+
+  <div class="storyboard">
+    <article class="cell">
+      <header class="cell-head"><span class="cell-num">1</span><span class="cell-title">The Hook</span></header>
+      <p class="cell-prompt">Open with the suspicious AI claim. What does the audience see first?</p>
+      <canvas class="draw-area" data-cell="1" aria-label="Drawing canvas for shot 1"></canvas>
+      <div class="draw-tools">
+        <button class="color-swatch active" style="background:#0a0a0a" data-color="#0a0a0a" aria-label="Black"></button>
+        <button class="color-swatch" style="background:#d62828" data-color="#d62828" aria-label="Red"></button>
+        <button class="color-swatch" style="background:#0353a4" data-color="#0353a4" aria-label="Blue"></button>
+        <button class="color-swatch" style="background:#fcbf49" data-color="#fcbf49" aria-label="Yellow"></button>
+        <button class="tool-btn" data-clear="1">Clear</button>
+      </div>
+      <textarea class="write-box" placeholder="Shot description and dialogue..." aria-label="Shot 1 notes"></textarea>
+    </article>
+
+    <article class="cell">
+      <header class="cell-head"><span class="cell-num">2</span><span class="cell-title">The Setup</span></header>
+      <p class="cell-prompt">Introduce your hero. Where are they? What do they want?</p>
+      <canvas class="draw-area" data-cell="2" aria-label="Drawing canvas for shot 2"></canvas>
+      <div class="draw-tools">
+        <button class="color-swatch active" style="background:#0a0a0a" data-color="#0a0a0a" aria-label="Black"></button>
+        <button class="color-swatch" style="background:#d62828" data-color="#d62828" aria-label="Red"></button>
+        <button class="color-swatch" style="background:#0353a4" data-color="#0353a4" aria-label="Blue"></button>
+        <button class="color-swatch" style="background:#fcbf49" data-color="#fcbf49" aria-label="Yellow"></button>
+        <button class="tool-btn" data-clear="2">Clear</button>
+      </div>
+      <textarea class="write-box" placeholder="Shot description and dialogue..." aria-label="Shot 2 notes"></textarea>
+    </article>
+
+    <article class="cell">
+      <header class="cell-head"><span class="cell-num">3</span><span class="cell-title">The Mistake</span></header>
+      <p class="cell-prompt">Someone trusts the AI without checking. What happens?</p>
+      <canvas class="draw-area" data-cell="3" aria-label="Drawing canvas for shot 3"></canvas>
+      <div class="draw-tools">
+        <button class="color-swatch active" style="background:#0a0a0a" data-color="#0a0a0a" aria-label="Black"></button>
+        <button class="color-swatch" style="background:#d62828" data-color="#d62828" aria-label="Red"></button>
+        <button class="color-swatch" style="background:#0353a4" data-color="#0353a4" aria-label="Blue"></button>
+        <button class="color-swatch" style="background:#fcbf49" data-color="#fcbf49" aria-label="Yellow"></button>
+        <button class="tool-btn" data-clear="3">Clear</button>
+      </div>
+      <textarea class="write-box" placeholder="Shot description and dialogue..." aria-label="Shot 3 notes"></textarea>
+    </article>
+
+    <article class="cell">
+      <header class="cell-head"><span class="cell-num">4</span><span class="cell-title">The Conflict</span></header>
+      <p class="cell-prompt">Things go wrong. Show the consequences in one strong image.</p>
+      <canvas class="draw-area" data-cell="4" aria-label="Drawing canvas for shot 4"></canvas>
+      <div class="draw-tools">
+        <button class="color-swatch active" style="background:#0a0a0a" data-color="#0a0a0a" aria-label="Black"></button>
+        <button class="color-swatch" style="background:#d62828" data-color="#d62828" aria-label="Red"></button>
+        <button class="color-swatch" style="background:#0353a4" data-color="#0353a4" aria-label="Blue"></button>
+        <button class="color-swatch" style="background:#fcbf49" data-color="#fcbf49" aria-label="Yellow"></button>
+        <button class="tool-btn" data-clear="4">Clear</button>
+      </div>
+      <textarea class="write-box" placeholder="Shot description and dialogue..." aria-label="Shot 4 notes"></textarea>
+    </article>
+
+    <article class="cell">
+      <header class="cell-head"><span class="cell-num">5</span><span class="cell-title">The Reveal</span></header>
+      <p class="cell-prompt">A character verifies the source. The truth comes out.</p>
+      <canvas class="draw-area" data-cell="5" aria-label="Drawing canvas for shot 5"></canvas>
+      <div class="draw-tools">
+        <button class="color-swatch active" style="background:#0a0a0a" data-color="#0a0a0a" aria-label="Black"></button>
+        <button class="color-swatch" style="background:#d62828" data-color="#d62828" aria-label="Red"></button>
+        <button class="color-swatch" style="background:#0353a4" data-color="#0353a4" aria-label="Blue"></button>
+        <button class="color-swatch" style="background:#fcbf49" data-color="#fcbf49" aria-label="Yellow"></button>
+        <button class="tool-btn" data-clear="5">Clear</button>
+      </div>
+      <textarea class="write-box" placeholder="Shot description and dialogue..." aria-label="Shot 5 notes"></textarea>
+    </article>
+
+    <article class="cell">
+      <header class="cell-head"><span class="cell-num">6</span><span class="cell-title">The Tag</span></header>
+      <p class="cell-prompt">End on a one line message. What do you want the audience to remember?</p>
+      <canvas class="draw-area" data-cell="6" aria-label="Drawing canvas for shot 6"></canvas>
+      <div class="draw-tools">
+        <button class="color-swatch active" style="background:#0a0a0a" data-color="#0a0a0a" aria-label="Black"></button>
+        <button class="color-swatch" style="background:#d62828" data-color="#d62828" aria-label="Red"></button>
+        <button class="color-swatch" style="background:#0353a4" data-color="#0353a4" aria-label="Blue"></button>
+        <button class="color-swatch" style="background:#fcbf49" data-color="#fcbf49" aria-label="Yellow"></button>
+        <button class="tool-btn" data-clear="6">Clear</button>
+      </div>
+      <textarea class="write-box" placeholder="Shot description and dialogue..." aria-label="Shot 6 notes"></textarea>
+    </article>
+  </div>
+</section>
+
+<!-- ============ SCRIPT HELP / SENTENCE STEMS ============ -->
+<section id="scripthelp" class="reveal">
+  <span class="section-label">Words That Work</span>
+  <h2>Script Builder and Sentence Stems</h2>
+  <div class="accordion">
+    <details open>
+      <summary>Voice Over Stems</summary>
+      <div class="accordion-body">
+        <p class="stems">In a world where AI knows everything, one student dares to ask...</p>
+        <p class="stems">Everyone believed the chatbot. Everyone except...</p>
+        <p class="stems">It looked correct. It sounded correct. It was completely made up.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Character Dialogue Stems</summary>
+      <div class="accordion-body">
+        <p class="stems">Wait, where did this fact come from?</p>
+        <p class="stems">The AI said it, so it must be true. Right?</p>
+        <p class="stems">Always check the source. Always.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Closing Tag Stems</summary>
+      <div class="accordion-body">
+        <p class="stems">AI is a tool. Your brain is the editor.</p>
+        <p class="stems">Trust, but verify. Coming soon.</p>
+        <p class="stems">Question every answer.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ============ GLOSSARY ============ -->
+<section id="glossary" class="reveal">
+  <span class="section-label">Vocabulary in Context</span>
+  <h2>Glossary</h2>
+  <p>Hover, tap, or focus the underlined words to see definitions. The same words appear earlier in this page.</p>
+  <div class="card-grid">
+    <article class="card">
+      <h3>Hallucination</h3>
+      <p>An AI output that sounds confident but is invented. Common with names, dates, statistics, and citations.</p>
+    </article>
+    <article class="card yellow">
+      <h3>Source</h3>
+      <p>The original place a fact came from. A reliable website, a real book, a verified document. Not the AI itself.</p>
+    </article>
+    <article class="card blue">
+      <h3>Storyboard</h3>
+      <p>A series of drawings that plans every shot of a film before you record it. Saves time and chaos.</p>
+    </article>
+    <article class="card red">
+      <h3>Stop Motion</h3>
+      <p>An animation technique. You move objects a little bit, take a photo, and play the photos in sequence to create motion.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ============ PROGRESS CHECKLIST ============ -->
+<section id="checklist" class="reveal">
+  <span class="section-label">Track Your Build</span>
+  <h2>Progress Checklist</h2>
+  <div class="checklist">
+    <label><input type="checkbox" class="check"><span>I researched a real AI hallucination and saved the source</span></label>
+    <label><input type="checkbox" class="check"><span>I wrote a two sentence pitch for my trailer</span></label>
+    <label><input type="checkbox" class="check"><span>I drew all six storyboard cells</span></label>
+    <label><input type="checkbox" class="check"><span>I added shot descriptions and dialogue under each cell</span></label>
+    <label><input type="checkbox" class="check"><span>I built my LEGO set and shot the stop motion</span></label>
+    <label><input type="checkbox" class="check"><span>I recorded voice over and added music</span></label>
+    <label><input type="checkbox" class="check"><span>I uploaded my trailer to the Padlet</span></label>
+    <label><input type="checkbox" class="check"><span>I wrote my reflection</span></label>
+    <div class="progress-bar"><div class="progress-fill" id="progFill"></div></div>
+    <p class="progress-text" id="progText">0% complete</p>
+  </div>
+</section>
+
+<!-- ============ REFLECTION ============ -->
+<section id="reflect" class="reveal">
+  <span class="section-label">After the Take</span>
+  <h2>Reflection Prompts</h2>
+  <div class="reflect">
+    <h3>Three questions, your answers</h3>
+    <label for="r1">A. What is one thing you are proud of in your trailer?</label>
+    <textarea id="r1" placeholder="Write a few sentences..."></textarea>
+
+    <label for="r2" style="display:block; margin-top:1rem;">B. Where did your AI tools help, and where did your own thinking matter most?</label>
+    <textarea id="r2" placeholder="Write a few sentences..."></textarea>
+
+    <label for="r3" style="display:block; margin-top:1rem;">C. If you had one more day, what would you change and why?</label>
+    <textarea id="r3" placeholder="Write a few sentences..."></textarea>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <p class="foot-brand">AI LEGO MOVIES</p>
+  <p>Built for Grade 6 to 8 AI Literacy at North American International School</p>
+  <p>Project Padlet: <a href="https://padlet.com/missskatiareed/ai-lego-movie-project-6okrlnhmctnpfc64" target="_blank" rel="noopener noreferrer">Submit your trailer here</a></p>
+  <p style="margin-top:1rem; font-size:0.85rem; opacity:0.7;">Designed and developed by Ms Katia Reed</p>
+</footer>
+
+<button class="pdf-float" id="pdfBtn" type="button" aria-label="Download this page as PDF">Download as PDF</button>
+
+<script>
+/* ============ SCROLL REVEAL ============ */
+const reveals = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { threshold: 0.12 });
+reveals.forEach(el => io.observe(el));
+
+/* ============ TABS ============ */
+const tabBtns = document.querySelectorAll('.tab-btn');
+const tabPanels = document.querySelectorAll('.tab-panel');
+tabBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const target = btn.getAttribute('aria-controls');
+    tabBtns.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+    tabPanels.forEach(p => { p.classList.remove('active'); p.hidden = true; });
+    btn.classList.add('active');
+    btn.setAttribute('aria-selected', 'true');
+    const panel = document.getElementById(target);
+    panel.classList.add('active');
+    panel.hidden = false;
+  });
+  btn.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      e.preventDefault();
+      const arr = Array.from(tabBtns);
+      const i = arr.indexOf(btn);
+      const next = e.key === 'ArrowRight' ? (i + 1) % arr.length : (i - 1 + arr.length) % arr.length;
+      arr[next].focus();
+      arr[next].click();
+    }
+  });
+});
+
+/* ============ DRAWING CANVAS ============ */
+const canvases = document.querySelectorAll('.draw-area');
+const cellColors = {};
+canvases.forEach(canvas => {
+  const cellId = canvas.dataset.cell;
+  cellColors[cellId] = '#0a0a0a';
+
+  function resize() {
+    const rect = canvas.getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+    const data = canvas.width ? canvas.toDataURL() : null;
+    canvas.width = rect.width * dpr;
+    canvas.height = rect.height * dpr;
+    const ctx = canvas.getContext('2d');
+    ctx.scale(dpr, dpr);
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = 2.5;
+    if (data) {
+      const img = new Image();
+      img.onload = () => ctx.drawImage(img, 0, 0, rect.width, rect.height);
+      img.src = data;
+    }
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const ctx = canvas.getContext('2d');
+  let drawing = false;
+
+  function pos(e) {
+    const rect = canvas.getBoundingClientRect();
+    const t = e.touches ? e.touches[0] : e;
+    return { x: t.clientX - rect.left, y: t.clientY - rect.top };
+  }
+
+  function start(e) {
+    e.preventDefault();
+    drawing = true;
+    const p = pos(e);
+    ctx.strokeStyle = cellColors[cellId];
+    ctx.beginPath();
+    ctx.moveTo(p.x, p.y);
+  }
+  function move(e) {
+    if (!drawing) return;
+    e.preventDefault();
+    const p = pos(e);
+    ctx.lineTo(p.x, p.y);
+    ctx.stroke();
+  }
+  function end(e) { if (e) e.preventDefault(); drawing = false; }
+
+  canvas.addEventListener('mousedown', start);
+  canvas.addEventListener('mousemove', move);
+  canvas.addEventListener('mouseup', end);
+  canvas.addEventListener('mouseleave', end);
+  canvas.addEventListener('touchstart', start, { passive: false });
+  canvas.addEventListener('touchmove', move, { passive: false });
+  canvas.addEventListener('touchend', end);
+});
+
+document.querySelectorAll('.color-swatch').forEach(sw => {
+  sw.addEventListener('click', (e) => {
+    e.preventDefault();
+    const cell = sw.closest('.cell');
+    const cellId = cell.querySelector('.draw-area').dataset.cell;
+    cellColors[cellId] = sw.dataset.color;
+    cell.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('active'));
+    sw.classList.add('active');
+  });
+});
+
+document.querySelectorAll('[data-clear]').forEach(btn => {
+  btn.addEventListener('click', (e) => {
+    e.preventDefault();
+    const id = btn.dataset.clear;
+    const canvas = document.querySelector('.draw-area[data-cell="' + id + '"]');
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+  });
+});
+
+/* ============ PROGRESS CHECKLIST ============ */
+const checks = document.querySelectorAll('.check');
+const fill = document.getElementById('progFill');
+const txt = document.getElementById('progText');
+function updateProgress() {
+  const total = checks.length;
+  const done = Array.from(checks).filter(c => c.checked).length;
+  const pct = Math.round(done / total * 100);
+  fill.style.width = pct + '%';
+  txt.textContent = pct + '% complete';
+}
+checks.forEach(c => c.addEventListener('change', updateProgress));
+
+/* ============ PDF EXPORT ============ */
+document.getElementById('pdfBtn').addEventListener('click', async () => {
+  const btn = document.getElementById('pdfBtn');
+  const original = btn.textContent;
+  btn.textContent = 'Preparing...';
+  btn.disabled = true;
+
+  // Open all tab panels and accordions, flatten textareas, flatten canvases
+  document.body.classList.add('pdf-mode');
+  const openedDetails = [];
+  document.querySelectorAll('details').forEach(d => {
+    if (!d.open) { d.open = true; openedDetails.push(d); }
+  });
+
+  // Replace textareas with paragraphs so the typed text shows in PDF
+  const textareas = document.querySelectorAll('textarea');
+  const placeholders = [];
+  textareas.forEach(ta => {
+    const p = document.createElement('div');
+    p.style.cssText = 'border:2px solid #0a0a0a;background:#fff4d6;padding:0.75rem;min-height:60px;font-family:inherit;font-size:0.95rem;white-space:pre-wrap;';
+    p.textContent = ta.value || '(blank)';
+    ta.style.display = 'none';
+    ta.parentNode.insertBefore(p, ta.nextSibling);
+    placeholders.push({ ta, p });
+  });
+
+  // Flatten canvases into images
+  const canvasReplacements = [];
+  document.querySelectorAll('canvas.draw-area').forEach(c => {
+    const img = document.createElement('img');
+    img.src = c.toDataURL('image/png');
+    img.style.cssText = 'width:100%;aspect-ratio:16/9;border:2px dashed #0a0a0a;background:#fff;display:block;';
+    img.alt = 'Storyboard sketch';
+    c.style.display = 'none';
+    c.parentNode.insertBefore(img, c.nextSibling);
+    canvasReplacements.push({ c, img });
+  });
+
+  // Hide draw tools in the PDF
+  const tools = document.querySelectorAll('.draw-tools');
+  tools.forEach(t => t.style.display = 'none');
+
+  // Wait a beat for layout to settle
+  await new Promise(r => setTimeout(r, 200));
+
+  const opt = {
+    margin: [10, 10, 10, 10],
+    filename: 'ai-lego-movies-storyboard.pdf',
+    image: { type: 'jpeg', quality: 0.96 },
+    html2canvas: { scale: 2, useCORS: true, logging: false, backgroundColor: '#fff4d6' },
+    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+    pagebreak: { mode: ['css', 'legacy'], avoid: ['.cell', '.card', '.objectives', '.reflect', '.timeline-item'] }
+  };
+
+  try {
+    await html2pdf().set(opt).from(document.body).save();
+  } catch (err) {
+    console.error('PDF error:', err);
+    alert('Could not generate PDF. Try again or use the browser print option.');
+  }
+
+  // Restore everything
+  placeholders.forEach(({ ta, p }) => { p.remove(); ta.style.display = ''; });
+  canvasReplacements.forEach(({ c, img }) => { img.remove(); c.style.display = ''; });
+  tools.forEach(t => t.style.display = '');
+  openedDetails.forEach(d => d.open = false);
+  document.body.classList.remove('pdf-mode');
+
+  btn.textContent = original;
+  btn.disabled = false;
+});
+</script>
+</body>
+</html>
